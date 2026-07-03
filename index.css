@@ -1,0 +1,106 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  /* Azul Petróleo scale (#1a4860) and Ciano Médio blend (#68a5b0) */
+  --color-emerald-50: #f2f7f9;
+  --color-emerald-100: #e2eef2;
+  --color-emerald-200: #c2dee3;
+  --color-emerald-300: #93cbd3;
+  --color-emerald-400: #68a5b0; /* Ciano Médio */
+  --color-emerald-500: #498692;
+  --color-emerald-600: #1a4860; /* Azul Petróleo */
+  --color-emerald-700: #153a4d;
+  --color-emerald-800: #102b3a;
+  --color-emerald-900: #0a1b24;
+  --color-emerald-950: #050d12;
+
+  /* Custom Creme / Off-white background (#f9f4e6) and matching shades */
+  --color-slate-50: #f9f4e6;   /* Main background */
+  --color-slate-100: #f3edd8;  /* Secondary containers / borders */
+  --color-slate-200: #e7dec2;  /* Focus borders */
+  --color-slate-300: #d6caab;  /* Muted elements */
+  --color-slate-400: #b5a88a;
+  --color-slate-500: #8c7f63;
+  --color-slate-600: #6a5f4a;
+  --color-slate-700: #4d4435;
+  --color-slate-800: #332d23;
+  --color-slate-900: #1d1a14;
+  --color-slate-950: #0f0d0a;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Custom transitions and utility animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Print-specific layout overrides for clean certificate sheets */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print\:p-0, .print\:p-0 * {
+    visibility: visible;
+  }
+  .print\:p-0 {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    border: none !important;
+    margin: 0 !important;
+    padding: 2rem !important;
+    background: #fbf9f6 !important;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
